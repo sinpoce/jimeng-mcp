@@ -21,7 +21,7 @@
   "scripts": {
     "start": "node bin/jimeng-mcp.mjs",
     "doctor": "node bin/jimeng-mcp.mjs doctor",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/server.test.mjs"
   },
   "keywords": [
     "mcp",
