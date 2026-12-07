@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node-version: [20, 22]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Verify native Windows Win32 C# + PowerShell GUI helper compilation
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('{"cmd":"status"}'))
+          $out = & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -STA -ExecutionPolicy Bypass -File .\native\windows_gui_helper.ps1 -RequestBase64 $b64
+          Write-Host "Windows GUI Helper output: $out"
+          $parsed = $out | ConvertFrom-Json
+          if (-not $parsed.ok) { throw "Windows GUI helper failed status check" }
+      - name: Verify native macOS Swift CoreGraphics + Vision GUI helper compilation
+        if: runner.os == 'macOS'
+        run: |
+          swiftc -O ./native/macos_gui_helper.swift -o /tmp/jimeng_macos_gui_helper
+          /tmp/jimeng_macos_gui_helper '{"cmd":"status"}'

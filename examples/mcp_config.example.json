@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "jimeng-mcp": {
+      "command": "node",
+      "args": ["/path/to/jimeng-mcp/bin/jimeng-mcp.mjs"],
+      "env": {
+        "JIMENG_DEFAULT_CANVAS_TARGET": "auto"
+      }
+    }
+  }
+}

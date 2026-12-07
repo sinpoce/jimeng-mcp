@@ -1,0 +1,54 @@
+{
+  "name": "jimeng-mcp",
+  "version": "1.2.0",
+  "description": "Universal Model Context Protocol (MCP) server for ByteDance Jimeng AI (即梦 AI) & Dreamina — wraps both official CLIs (dreamina & jimeng-canvas), spatial canvas node layout/dragging, and native macOS & Windows Desktop GUI drag/OCR automation.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "bin": {
+    "jimeng-mcp": "bin/jimeng-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "native/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/jimeng-mcp.mjs",
+    "doctor": "node bin/jimeng-mcp.mjs doctor",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "dreamina",
+    "jimeng",
+    "seedance",
+    "bytedance",
+    "aigc",
+    "text-to-image",
+    "text-to-video",
+    "ai-video"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sinpoce/jimeng-mcp.git"
+  },
+  "homepage": "https://github.com/sinpoce/jimeng-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/sinpoce/jimeng-mcp/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}
